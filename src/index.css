@@ -1,0 +1,112 @@
+/* =========================================
+   MacClipboard – index.css
+   macOS-inspired dark clipboard manager UI
+   ========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+    background: #1c1c1e;
+    color: #f2f2f7;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* -------------------------
+   App shell
+   ------------------------- */
+
+.app {
+    width: 100%;
+    min-height: 100vh;
+}
+
+/* -------------------------
+   Header
+   ------------------------- */
+
+header {
+    padding: 16px 20px;
+    background: #2c2c2e;
+    border-bottom: 1px solid #3a3a3c;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: -0.2px;
+    color: #f2f2f7;
+}
+
+/* -------------------------
+   History list
+   ------------------------- */
+
+#history {
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* -------------------------
+   Clipboard item card
+   ------------------------- */
+
+.clipboard-item {
+    padding: 14px 16px;
+    background: #2c2c2e;
+    border: 1px solid #3a3a3c;
+    border-radius: 12px;
+    cursor: pointer;
+
+    /* Text items */
+    white-space: pre-wrap;
+    word-break: break-word;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #f2f2f7;
+
+    transition: background 0.12s ease, border-color 0.12s ease, transform 0.08s ease;
+}
+
+.clipboard-item:hover {
+    background: #3a3a3c;
+    border-color: #545456;
+    transform: translateY(-1px);
+}
+
+.clipboard-item:active {
+    transform: translateY(0);
+    background: #48484a;
+}
+
+/* -------------------------
+   Image items
+   ------------------------- */
+
+.clipboard-image {
+    display: block;
+    max-width: 100%;
+    max-height: 250px;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+/* -------------------------
+   Empty state
+   ------------------------- */
+
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: #636366;
+    font-size: 14px;
+}
