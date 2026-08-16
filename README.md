@@ -36,7 +36,7 @@ It's built with Electron and web technologies, but heavily customized to look an
 
 1.  Clone the repository:
     ```bash
-    git clone https://github.com/your-username/macClipboard.git
+    git clone https://github.com/mythicalyash/macClipboard.git
     cd macClipboard
     ```
 
@@ -53,13 +53,6 @@ To start the application in development mode with hot-reloading:
 npm run start
 ```
 
-### Building for Production
-
-To package the application for distribution:
-
-```bash
-npm run make
-```
 
 This will generate the distributable files in the `out/` directory.
 
