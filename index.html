@@ -1,16 +1,37 @@
 <!doctype html>
-<html>
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <title>Hello World!</title>
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Clipboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
   </head>
   <body>
-         <header>
-            <h1>📋 Clipboard</h1>
-        </header>
+    <div class="app">
 
-        <main id="history"></main>
+      <!-- Drag handle row + close button -->
+      <div class="drag-bar" id="drag-bar">
+        <div class="handle-pill"></div>
+        <button class="close-btn" id="close-btn" title="Close">
+          <!-- <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+            <line x1="1" y1="1" x2="9" y2="9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="9" y1="1" x2="1" y2="9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg> -->
+        </button>
+      </div>
+
+      <!-- Section header -->
+      <div class="section-header">
+        <span class="section-title">Clipboard</span>
+        <button class="clear-btn" id="del">🗑️</button>
+      </div>
+
+      <!-- Item list -->
+      <main id="history"></main>
+
+    </div>
     <script type="module" src="/src/renderer.js"></script>
   </body>
 </html>

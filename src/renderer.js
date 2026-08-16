@@ -2,72 +2,144 @@ import './index.css';
 
 let history = [];
 
-const historyContainer = document.getElementById('history');
+const historyEl = document.getElementById('history');
+const clearBtn  = document.getElementById('del');
+const closeBtn  = document.getElementById('close-btn');
 
 
-// -------------------------
-// Render
-// -------------------------
+
+
+closeBtn.addEventListener('click', () => {
+    window.clipboardAPI.hideWindow();
+});
+
+
+
 
 function renderHistory() {
 
-    historyContainer.innerHTML = '';
+    historyEl.innerHTML = '';
 
-    history.forEach((item) => {
+    if (history.length === 0) {
+        historyEl.innerHTML = `
+            <div class="empty-state">
+                <div class="empty-icon">📋</div>
+                <div class="empty-title">No clipboard history</div>
+                <div class="empty-sub">Copy something to get started</div>
+            </div>`;
+        return;
+    }
 
-        const element = document.createElement('div');
-        element.classList.add('clipboard-item');
+    // Pinned items float to top
+    const sorted = [...history].sort((a, b) => {
+        if (a.pinned && !b.pinned) return -1;
+        if (!a.pinned && b.pinned) return  1;
+        return 0;
+    });
+
+    sorted.forEach((item) => {
+
+        const card = document.createElement('div');
+        card.classList.add('clipboard-item');
+        if (item.pinned) card.classList.add('pinned');
 
         if (item.type === 'image') {
 
+            // ── Image card: thumbnail left + body right ──
+            const thumb = document.createElement('div');
+            thumb.classList.add('item-thumb');
             const img = document.createElement('img');
             img.src = item.image;
-            img.classList.add('clipboard-image');
             img.alt = 'Clipboard image';
-            element.appendChild(img);
+            thumb.appendChild(img);
+
+            const body = document.createElement('div');
+            body.classList.add('item-body');
+
+            card.appendChild(thumb);
+            card.appendChild(body);
 
         } else {
 
-            // Default: treat as text
-            element.textContent = item.text;
+            // ── Text card: full-width body ──
+            const body = document.createElement('div');
+            body.classList.add('item-body');
 
+            const text = document.createElement('div');
+            text.classList.add('item-text');
+            text.textContent = item.text;
+            body.appendChild(text);
+
+            card.appendChild(body);
         }
 
-        element.addEventListener('click', () => {
-            // Pass the full typed item so main.js can branch on item.type
-            window.clipboardAPI.write(item);
+        // ── Action buttons ──────────────────────────────
+        const actions = document.createElement('div');
+        actions.classList.add('item-actions');
+
+        // Pin button (top)
+        const pinBtn = document.createElement('button');
+        pinBtn.classList.add('item-btn', 'pin-btn');
+        if (item.pinned) pinBtn.classList.add('active');
+        pinBtn.title = item.pinned ? 'Unpin' : 'Pin to top';
+        pinBtn.textContent = '⌖';
+        pinBtn.addEventListener('click', async (e) => {
+            e.stopPropagation();
+            const nowPinned = await window.clipboardAPI.togglePin(item.id);
+            item.pinned = nowPinned;
+            renderHistory();
         });
 
-        historyContainer.appendChild(element);
+        // Delete button (bottom)
+        const delBtn = document.createElement('button');
+        delBtn.classList.add('item-btn', 'del-btn');
+        delBtn.title = 'Remove';
+        delBtn.textContent = '✕';
+        delBtn.addEventListener('click', async (e) => {
+            e.stopPropagation();
+            await window.clipboardAPI.remove(item.id);
+            history = history.filter(h => h.id !== item.id);
+            renderHistory();
+        });
 
+        actions.appendChild(pinBtn);
+        actions.appendChild(delBtn);
+        card.appendChild(actions);
+
+ 
+        card.addEventListener('click', () => {
+            window.clipboardAPI.write(item);
+            card.classList.add('copied');
+            setTimeout(() => card.classList.remove('copied'), 380);
+        });
+
+        historyEl.appendChild(card);
     });
 }
 
 
-// -------------------------
-// Load existing history on startup
-// -------------------------
 
-async function loadHistory() {
 
-    history = await window.clipboardAPI.getHistory();
+clearBtn.addEventListener('click', () => {
+    window.clipboardAPI.clear();
+});
 
+window.clipboardAPI.onCleared(() => {
+    history = [];
     renderHistory();
-
-}
-
-
-// -------------------------
-// Listen for new clipboard items pushed from main
-// -------------------------
-
-window.clipboardAPI.onNewItem((item) => {
-
-    history.unshift(item);
-
-    renderHistory();
-
 });
 
 
-loadHistory();
+
+
+async function init() {
+    history = await window.clipboardAPI.getHistory();
+    renderHistory();
+}
+
+window.clipboardAPI.onNewItem((item) => {
+    history.unshift(item);
+    renderHistory();
+});
+
+init();
