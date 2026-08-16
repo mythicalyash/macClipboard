@@ -141,7 +141,7 @@ const createWindow = () => {
 
     mainWindow = new BrowserWindow({
         width:              380,
-        height:             540,
+        height:             500,
         resizable:          false,
         frame:              false,      
         transparent:        true,     
